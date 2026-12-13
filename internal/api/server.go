@@ -9,8 +9,9 @@ import (
 )
 
 type server struct {
-	db        *sql.DB
-	hashSlots chan struct{}
+	db         *sql.DB
+	hashSlots  chan struct{}
+	signingKey []byte
 }
 
 func New(db *sql.DB) http.Handler {
