@@ -47,6 +47,14 @@ func positiveID(value string) (int64, bool) {
 	return id, err == nil && id > 0
 }
 
+func ticketID(w http.ResponseWriter, r *http.Request) (int64, bool) {
+	id, ok := positiveID(r.PathValue("id"))
+	if !ok {
+		failure(w, 400, "invalid ticket id")
+	}
+	return id, ok
+}
+
 func (s *server) createTicket(w http.ResponseWriter, r *http.Request, user identity, hash [32]byte) {
 	if user.Role != "requester" {
 		failure(w, 403, "requester role required")
@@ -72,9 +80,8 @@ func (s *server) createTicket(w http.ResponseWriter, r *http.Request, user ident
 }
 
 func (s *server) readTicket(w http.ResponseWriter, r *http.Request, user identity, hash [32]byte) {
-	id, ok := positiveID(r.PathValue("id"))
+	id, ok := ticketID(w, r)
 	if !ok {
-		failure(w, 400, "invalid ticket id")
 		return
 	}
 	t, err := scanTicket(s.db.QueryRowContext(r.Context(), "SELECT "+fields+" FROM tickets WHERE "+visible+" AND id=$3", user.ID, user.Role, id))
