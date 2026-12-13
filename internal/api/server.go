@@ -24,6 +24,10 @@ func New(db *sql.DB) http.Handler {
 	mux.HandleFunc("POST /tickets", s.auth(s.createTicket))
 	mux.HandleFunc("GET /tickets", s.auth(s.listTickets))
 	mux.HandleFunc("GET /tickets/{id}", s.auth(s.readTicket))
+	mux.HandleFunc("GET /tickets/{id}/messages", s.auth(s.listEntries(messages)))
+	mux.HandleFunc("POST /tickets/{id}/messages", s.auth(s.createEntry(messages)))
+	mux.HandleFunc("GET /tickets/{id}/notes", s.auth(s.listEntries(notes)))
+	mux.HandleFunc("POST /tickets/{id}/notes", s.auth(s.createEntry(notes)))
 	return mux
 }
 
