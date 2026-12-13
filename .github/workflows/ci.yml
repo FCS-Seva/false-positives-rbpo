@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ekz3, hw1]
+    tags: [ek3]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GOTOOLCHAIN: local
+
+jobs:
+  go:
+    name: Go and PostgreSQL
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+        env:
+          POSTGRES_DB: ek1_test_ci
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - "127.0.0.1:5432:5432"
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres -d ek1_test_ci"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.26.x'
+      - name: Verify dependencies, vet and build
+        run: |
+          go mod download
+          go mod verify
+          go vet ./...
+          go build ./...
+      - name: Run the full test suite with PostgreSQL
+        shell: bash
+        env:
+          TEST_DATABASE_URL: postgres://postgres@127.0.0.1:5432/ek1_test_ci?sslmode=disable
+        run: |
+          go test -count=1 -v ./... | tee "$RUNNER_TEMP/go-tests.log"
+          if grep -Eq '^[[:space:]]*--- SKIP:' "$RUNNER_TEMP/go-tests.log"; then
+            echo '::error::A required test was skipped'
+            exit 1
+          fi
+
+  zap:
+    name: ZAP passive scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - name: Check the API on an isolated test stand
+        shell: bash
+        run: |
+          report="$RUNNER_TEMP/dast-passive.json"
+          if [[ -f scripts/passive_dast.py ]]; then
+            python3 scripts/passive_dast.py "$report"
+            python3 .github/ci/zap-summary.py "$report" 22 17
+          else
+            bash .github/ci/zap-smoke.sh "$report"
+            python3 .github/ci/zap-summary.py "$report" 10 8
+          fi
+      - name: Save the sanitized report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: zap-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dast-passive.json
+          if-no-files-found: error
+          retention-days: 30
