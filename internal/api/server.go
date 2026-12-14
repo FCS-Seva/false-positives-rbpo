@@ -1,20 +1,26 @@
 package api
 
 import (
+	"bytes"
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"time"
 )
 
 type server struct {
-	db        *sql.DB
-	hashSlots chan struct{}
+	db         *sql.DB
+	hashSlots  chan struct{}
+	signingKey []byte
 }
 
-func New(db *sql.DB) http.Handler {
-	s := &server{db: db, hashSlots: make(chan struct{}, 4)}
+func New(db *sql.DB, signingKey []byte) (http.Handler, error) {
+	if len(signingKey) != 32 {
+		return nil, errors.New("JWT signing key must contain 32 bytes")
+	}
+	s := &server{db: db, hashSlots: make(chan struct{}, 4), signingKey: bytes.Clone(signingKey)}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) { respond(w, 200, map[string]string{"status": "ok"}) })
 	mux.HandleFunc("GET /ready", s.ready)
@@ -33,7 +39,7 @@ func New(db *sql.DB) http.Handler {
 	mux.HandleFunc("POST /tickets/{id}/messages", s.auth(s.createEntry(messages)))
 	mux.HandleFunc("GET /tickets/{id}/notes", s.auth(s.listEntries(notes)))
 	mux.HandleFunc("POST /tickets/{id}/notes", s.auth(s.createEntry(notes)))
-	return mux
+	return mux, nil
 }
 
 func respond(w http.ResponseWriter, status int, value any) {

@@ -4,7 +4,6 @@ import (
 	"context"
 	"crypto/sha256"
 	"database/sql"
-	"encoding/base64"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -116,7 +115,11 @@ func setup(t *testing.T) fixture {
 	if err := seed.Apply(ctx, db, testPassword); err != nil {
 		t.Fatal(err)
 	}
-	return fixture{db, New(db)}
+	h, err := New(db, testSigningKey(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return fixture{db, h}
 }
 
 func (f fixture) request(t *testing.T, method, path, body, token string, want int) []byte {
@@ -154,9 +157,8 @@ func TestHTTPAuthentication(t *testing.T) {
 	f.request(t, "POST", "/login", `{"login":"absent' OR 1=1--","password":"wrong"}`, "", 401)
 	f.request(t, "POST", "/login", `{"login":"requester_a","password":"`+testPassword+`","role":"specialist"}`, "", 400)
 	token := f.login(t, "requester_a")
-	raw, err := base64.RawURLEncoding.DecodeString(token)
-	if err != nil || len(raw) != 32 {
-		t.Fatal("token must contain 32 random bytes")
+	if strings.Count(token, ".") != 2 {
+		t.Fatal("login did not return a compact JWT")
 	}
 	hash := sha256.Sum256([]byte(token))
 	var stored []byte
@@ -171,8 +173,22 @@ func TestHTTPAuthentication(t *testing.T) {
 	if !strings.Contains(string(data), `"role":"requester"`) || strings.Contains(string(data), "password") {
 		t.Fatal("identity or fields incorrect")
 	}
+	otherHandler, err := New(f.db, testSigningKey(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	fixture{db: f.db, h: otherHandler}.request(t, "GET", "/me", "", token, 401)
 	f.request(t, "POST", "/logout", "", token, 200)
 	f.request(t, "GET", "/me", "", token, 401)
+
+	token = f.login(t, "requester_a")
+	if _, err := f.db.Exec("UPDATE accounts SET role='specialist' WHERE login=$1", "requester_a"); err != nil {
+		t.Fatal(err)
+	}
+	f.request(t, "GET", "/queue", "", token, 401)
+	token = f.login(t, "requester_a")
+	f.request(t, "GET", "/queue", "", token, 200)
+
 	token = f.login(t, "requester_b")
 	hash = sha256.Sum256([]byte(token))
 	if _, err := f.db.Exec("UPDATE sessions SET expires_at=CURRENT_TIMESTAMP-interval '1 second' WHERE token_hash=$1", hash[:]); err != nil {

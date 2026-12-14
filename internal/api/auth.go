@@ -2,10 +2,8 @@ package api
 
 import (
 	"context"
-	"crypto/rand"
 	"crypto/sha256"
 	"database/sql"
-	"encoding/base64"
 	"errors"
 	"net/http"
 	"strings"
@@ -50,8 +48,8 @@ func (s *server) login(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
 	defer cancel()
 	var id int64
-	var stored string
-	err := s.db.QueryRowContext(ctx, "SELECT id,password_hash FROM accounts WHERE login=$1", in.Login).Scan(&id, &stored)
+	var stored, role string
+	err := s.db.QueryRowContext(ctx, "SELECT id,password_hash,role FROM accounts WHERE login=$1", in.Login).Scan(&id, &stored, &role)
 	if errors.Is(err, sql.ErrNoRows) {
 		stored = dummyHash
 	} else if err != nil {
@@ -62,14 +60,12 @@ func (s *server) login(w http.ResponseWriter, r *http.Request) {
 		failure(w, 401, "invalid credentials")
 		return
 	}
-	raw := make([]byte, 32)
-	if _, err := rand.Read(raw); err != nil {
+	token, expires, err := s.issueToken(id, role)
+	if err != nil {
 		failure(w, 503, "session unavailable")
 		return
 	}
-	token := base64.RawURLEncoding.EncodeToString(raw)
 	hash := sha256.Sum256([]byte(token))
-	expires := time.Now().UTC().Add(8 * time.Hour)
 	if _, err := s.db.ExecContext(ctx, "INSERT INTO sessions(token_hash,account_id,expires_at) VALUES($1,$2,$3)", hash[:], id, expires); err != nil {
 		failure(w, 503, "database unavailable")
 		return
@@ -79,13 +75,18 @@ func (s *server) login(w http.ResponseWriter, r *http.Request) {
 
 func (s *server) auth(next authenticated) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		fields := strings.Fields(r.Header.Get("Authorization"))
+		authorization := r.Header.Get("Authorization")
+		if len(authorization) > len("Bearer ")+maxAccessTokenBytes {
+			failure(w, 401, "invalid session")
+			return
+		}
+		fields := strings.Fields(authorization)
 		if len(fields) != 2 || fields[0] != "Bearer" {
 			failure(w, 401, "authentication required")
 			return
 		}
-		raw, err := base64.RawURLEncoding.Strict().DecodeString(fields[1])
-		if err != nil || len(raw) != 32 || len(fields[1]) != 43 {
+		user, valid := s.tokenIdentity(fields[1])
+		if !valid {
 			failure(w, 401, "invalid session")
 			return
 		}
@@ -94,20 +95,18 @@ func (s *server) auth(next authenticated) http.HandlerFunc {
 			return
 		}
 		hash := sha256.Sum256([]byte(fields[1]))
-		var user identity
 		ctx, cancel := context.WithTimeout(r.Context(), 3*time.Second)
 		defer cancel()
-		err = s.db.QueryRowContext(ctx, `SELECT a.id,a.login,a.role FROM sessions s JOIN accounts a ON a.id=s.account_id WHERE s.token_hash=$1 AND s.expires_at>CURRENT_TIMESTAMP`, hash[:]).Scan(&user.ID, &user.Login, &user.Role)
+		err := s.db.QueryRowContext(ctx, `
+			SELECT a.login FROM sessions s JOIN accounts a ON a.id=s.account_id
+			WHERE s.token_hash=$1 AND s.account_id=$2 AND a.role=$3 AND s.expires_at>CURRENT_TIMESTAMP`,
+			hash[:], user.ID, user.Role).Scan(&user.Login)
 		if errors.Is(err, sql.ErrNoRows) {
 			failure(w, 401, "invalid session")
 			return
 		}
 		if err != nil {
 			failure(w, 503, "database unavailable")
-			return
-		}
-		if user.Role != "requester" && user.Role != "specialist" {
-			failure(w, 403, "role not allowed")
 			return
 		}
 		next(w, r.WithContext(ctx), user, hash)
