@@ -1,0 +1,51 @@
+x-app-runtime: &app-runtime
+  image: ${APP_IMAGE:-helpdesk:local}
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+    environment:
+      POSTGRES_DB: helpdesk_ek3
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, helpdesk, -d, helpdesk_ek3]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./.docker/init-db.sh:/docker-entrypoint-initdb.d/01-helpdesk.sh:ro
+
+  api:
+    <<: *app-runtime
+    build: .
+    environment:
+      DATABASE_URL: &app-dsn "postgres://helpdesk:${DB_PASSWORD:?set DB_PASSWORD}@db:5432/helpdesk_ek3?sslmode=disable"
+      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:?set JWT_SIGNING_KEY}
+      LISTEN_ADDR: 0.0.0.0:8080
+      ALLOW_NON_LOOPBACK_LISTEN: "1"
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/ready]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+  seed:
+    <<: *app-runtime
+    profiles: [seed]
+    entrypoint: ["/usr/local/bin/seed"]
+    environment:
+      DATABASE_URL: *app-dsn
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
+
+volumes:
+  db-data:
