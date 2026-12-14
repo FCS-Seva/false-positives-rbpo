@@ -1,0 +1,51 @@
+{
+  "tool": "Gitleaks 8.30.1",
+  "scope": "Отдельная проверка файлов отчётов перед добавлением в Git. В выводе оставлены правило, файл и номер строки. Для каждой строки пересчитан SHA-256.",
+  "files": [
+    "dast-passive.json",
+    "gitleaks.json",
+    "go-packages.txt",
+    "go-test-repeat.jsonl",
+    "go-test.jsonl",
+    "image-scan.json",
+    "local-run.json",
+    "routes.json",
+    "run.txt",
+    "sast.json",
+    "sbom.cdx.json",
+    "sca.json",
+    "scanner-versions.txt",
+    "stand.txt",
+    "trivy-db.txt"
+  ],
+  "findings": [
+    {
+      "rule": "generic-api-key",
+      "file": "artefacts/dast-passive.json",
+      "line": 28,
+      "source": "internal/api/auth.go",
+      "disposition": "SHA-256 исходного файла подтверждён"
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "artefacts/dast-passive.json",
+      "line": 39,
+      "source": "internal/password/password.go",
+      "disposition": "SHA-256 исходного файла подтверждён"
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "artefacts/dast-passive.json",
+      "line": 40,
+      "source": "internal/password/password_test.go",
+      "disposition": "SHA-256 исходного файла подтверждён"
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "artefacts/routes.json",
+      "line": 168,
+      "source": "API.md",
+      "disposition": "SHA-256 исходного файла подтверждён"
+    }
+  ]
+}

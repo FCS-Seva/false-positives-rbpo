@@ -1,0 +1,1208 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a24c00-9fbf-787f-b0c9-939f5a03ee21",
+  "CreatedAt": "2026-12-06T18:37:19.039561+03:00",
+  "ArtifactID": "sha256:394761d8afebd78a3d8d25cec764e42c8cf100fc84f7dca6dab494823fbc3980",
+  "ArtifactName": "helpdesk:1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd-native",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 28151296,
+    "OS": {
+      "Family": "alpine",
+      "Name": "3.25.0"
+    },
+    "ImageID": "sha256:9282c8134c3cd13c048e7165d3ce0fc6accb2b26ae160b823a6acd3a8ad2cf3b",
+    "DiffIDs": [
+      "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871",
+      "sha256:57492e6028fab9df2d1ef387f6226ea0e9712c071fbddcb24c2b919a186a4576",
+      "sha256:e8cb3f38b4ad9a7ba38e69e9eec8ef4c1c86ac82d2172294db5c285d566d39de"
+    ],
+    "RepoTags": [
+      "helpdesk:1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd-native"
+    ],
+    "RepoDigests": [
+      "helpdesk@sha256:9282c8134c3cd13c048e7165d3ce0fc6accb2b26ae160b823a6acd3a8ad2cf3b"
+    ],
+    "Reference": "helpdesk:1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd-native",
+    "ImageConfig": {
+      "architecture": "arm64",
+      "created": "2026-12-06T15:37:13.797122338Z",
+      "history": [
+        {
+          "created": "2026-12-04T01:26:11Z",
+          "created_by": "ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-04T01:26:11Z",
+          "created_by": "CMD [\"/bin/sh\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-06T15:37:13Z",
+          "created_by": "COPY binaries/server /usr/local/bin/server # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-06T15:37:13Z",
+          "created_by": "COPY binaries/seed /usr/local/bin/seed # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-06T15:37:13Z",
+          "created_by": "USER 65532:65532",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-06T15:37:13Z",
+          "created_by": "EXPOSE [8080/tcp]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-06T15:37:13Z",
+          "created_by": "ENTRYPOINT [\"/usr/local/bin/server\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871",
+          "sha256:57492e6028fab9df2d1ef387f6226ea0e9712c071fbddcb24c2b919a186a4576",
+          "sha256:e8cb3f38b4ad9a7ba38e69e9eec8ef4c1c86ac82d2172294db5c285d566d39de"
+        ]
+      },
+      "config": {
+        "Entrypoint": [
+          "/usr/local/bin/server"
+        ],
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        ],
+        "Labels": {
+          "org.opencontainers.image.revision": "1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd"
+        },
+        "User": "65532:65532",
+        "WorkingDir": "/",
+        "ExposedPorts": {
+          "8080/tcp": {}
+        }
+      }
+    },
+    "Layers": [
+      {
+        "Size": 8942080,
+        "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+        "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+      },
+      {
+        "Size": 10161664,
+        "Digest": "sha256:cc94a348a2058aa4eb19b6a088daba5e18c3727a4678b19c331412a85cf8b455",
+        "DiffID": "sha256:57492e6028fab9df2d1ef387f6226ea0e9712c071fbddcb24c2b919a186a4576"
+      },
+      {
+        "Size": 9047552,
+        "Digest": "sha256:27a8cc742e3a287b48b6a3f4bbd7cf354761765e05db4785665b8181699ed425",
+        "DiffID": "sha256:e8cb3f38b4ad9a7ba38e69e9eec8ef4c1c86ac82d2172294db5c285d566d39de"
+      }
+    ]
+  },
+  "Results": [
+    {
+      "Target": "helpdesk:1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd-native (alpine 3.25.0)",
+      "Class": "os-pkgs",
+      "Type": "alpine",
+      "Packages": [
+        {
+          "ID": "alpine-baselayout@3.8.0-r0",
+          "Name": "alpine-baselayout",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-baselayout@3.8.0-r0?arch=aarch64&distro=3.25.0",
+            "UID": "307de025ac43bce5"
+          },
+          "Version": "3.8.0-r0",
+          "Arch": "aarch64",
+          "SrcName": "alpine-baselayout",
+          "SrcVersion": "3.8.0-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "DependsOn": [
+            "alpine-baselayout-data@3.8.0-r0",
+            "busybox-binsh@1.38.0-r9"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:2b24ff8c0a51c871e30fee35dbbc7136e89ea496",
+          "Digests": [
+            {
+              "Digest": "sha1:2b24ff8c0a51c871e30fee35dbbc7136e89ea496",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/motd",
+            "etc/crontabs/root",
+            "etc/modprobe.d/aliases.conf",
+            "etc/modprobe.d/blacklist.conf",
+            "etc/modprobe.d/i386.conf",
+            "etc/profile.d/20locale.sh",
+            "etc/profile.d/README",
+            "etc/profile.d/color_prompt.sh.disabled",
+            "usr/lib/sysctl.d/00-alpine.conf",
+            "var/lock",
+            "var/run",
+            "var/spool/mail",
+            "var/spool/cron/crontabs"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "alpine-baselayout-data@3.8.0-r0",
+          "Name": "alpine-baselayout-data",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-baselayout-data@3.8.0-r0?arch=aarch64&distro=3.25.0",
+            "UID": "d939c5548a6eb1e2"
+          },
+          "Version": "3.8.0-r0",
+          "Arch": "aarch64",
+          "SrcName": "alpine-baselayout",
+          "SrcVersion": "3.8.0-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:1fc55f2f699184428253edbf204081e615f5f91d",
+          "Digests": [
+            {
+              "Digest": "sha1:1fc55f2f699184428253edbf204081e615f5f91d",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/fstab",
+            "etc/group",
+            "etc/hostname",
+            "etc/hosts",
+            "etc/inittab",
+            "etc/modules",
+            "etc/mtab",
+            "etc/nsswitch.conf",
+            "etc/passwd",
+            "etc/profile",
+            "etc/protocols",
+            "etc/services",
+            "etc/shadow",
+            "etc/shells",
+            "etc/sysctl.conf"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "alpine-keys@2.6-r0",
+          "Name": "alpine-keys",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=aarch64&distro=3.25.0",
+            "UID": "4fab4cb296290eee"
+          },
+          "Version": "2.6-r0",
+          "Arch": "aarch64",
+          "SrcName": "alpine-keys",
+          "SrcVersion": "2.6-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:514ba15a5829fd2e285c328bdb27bba74fe70d04",
+          "Digests": [
+            {
+              "Digest": "sha1:514ba15a5829fd2e285c328bdb27bba74fe70d04",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/apk/keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+            "etc/apk/keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub",
+            "usr/share/apk/keys/alpine-devel@lists.alpinelinux.org-66ba20fe.rsa.pub",
+            "usr/share/apk/keys/aarch64/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+            "usr/share/apk/keys/aarch64/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+            "usr/share/apk/keys/armhf/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub",
+            "usr/share/apk/keys/armhf/alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub",
+            "usr/share/apk/keys/armv7/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub",
+            "usr/share/apk/keys/armv7/alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub",
+            "usr/share/apk/keys/loongarch64/alpine-devel@lists.alpinelinux.org-66ba20fe.rsa.pub",
+            "usr/share/apk/keys/mips64/alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub",
+            "usr/share/apk/keys/ppc64le/alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub",
+            "usr/share/apk/keys/ppc64le/alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub",
+            "usr/share/apk/keys/riscv64/alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub",
+            "usr/share/apk/keys/riscv64/alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub",
+            "usr/share/apk/keys/s390x/alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub",
+            "usr/share/apk/keys/s390x/alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub",
+            "usr/share/apk/keys/x86/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub",
+            "usr/share/apk/keys/x86/alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub",
+            "usr/share/apk/keys/x86/alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub",
+            "usr/share/apk/keys/x86_64/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub",
+            "usr/share/apk/keys/x86_64/alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub",
+            "usr/share/apk/keys/x86_64/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "alpine-release@3.25.0-r0",
+          "Name": "alpine-release",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-release@3.25.0-r0?arch=aarch64&distro=3.25.0",
+            "UID": "a079918f0ee3e2f3"
+          },
+          "Version": "3.25.0-r0",
+          "Arch": "aarch64",
+          "SrcName": "alpine-base",
+          "SrcVersion": "3.25.0-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "alpine-keys@2.6-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:07549821e9a2a40d39b4b1696bb9d9694254fd6b",
+          "Digests": [
+            {
+              "Digest": "sha1:07549821e9a2a40d39b4b1696bb9d9694254fd6b",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/alpine-release",
+            "etc/issue",
+            "etc/os-release",
+            "etc/secfixes.d/alpine",
+            "usr/lib/os-release"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "apk-tools@3.0.11-r0",
+          "Name": "apk-tools",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/apk-tools@3.0.11-r0?arch=aarch64&distro=3.25.0",
+            "UID": "2ed82ee3347602b2"
+          },
+          "Version": "3.0.11-r0",
+          "Arch": "aarch64",
+          "SrcName": "apk-tools",
+          "SrcVersion": "3.0.11-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "DependsOn": [
+            "ca-certificates-bundle@20261020-r0",
+            "libapk@3.0.11-r0",
+            "libcrypto3@3.5.10-r0",
+            "musl@1.2.6-r7",
+            "zlib@1.4-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:8b799493d54b4d222d5d200b4512f64002553ebb",
+          "Digests": [
+            {
+              "Digest": "sha1:8b799493d54b4d222d5d200b4512f64002553ebb",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "sbin/apk"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "busybox@1.38.0-r9",
+          "Name": "busybox",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/busybox@1.38.0-r9?arch=aarch64&distro=3.25.0",
+            "UID": "359c184caa6fd214"
+          },
+          "Version": "1.38.0-r9",
+          "Arch": "aarch64",
+          "SrcName": "busybox",
+          "SrcVersion": "1.38.0-r9",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "DependsOn": [
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:79790559be6089e9e494928cf71dfa49ef7be6f5",
+          "Digests": [
+            {
+              "Digest": "sha1:79790559be6089e9e494928cf71dfa49ef7be6f5",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "bin/busybox",
+            "etc/securetty",
+            "etc/busybox-paths.d/busybox",
+            "etc/logrotate.d/acpid",
+            "etc/network/if-up.d/dad",
+            "etc/udhcpc/udhcpc.conf",
+            "usr/share/udhcpc/default.script"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "busybox-binsh@1.38.0-r9",
+          "Name": "busybox-binsh",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=aarch64&distro=3.25.0",
+            "UID": "dea49187df47da3"
+          },
+          "Version": "1.38.0-r9",
+          "Arch": "aarch64",
+          "SrcName": "busybox",
+          "SrcVersion": "1.38.0-r9",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "DependsOn": [
+            "busybox@1.38.0-r9"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:2b7923394eda9ad2e7e27cf1b9f3f4ecf1488208",
+          "Digests": [
+            {
+              "Digest": "sha1:2b7923394eda9ad2e7e27cf1b9f3f4ecf1488208",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "bin/sh"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "ca-certificates-bundle@20261020-r0",
+          "Name": "ca-certificates-bundle",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/ca-certificates-bundle@20261020-r0?arch=aarch64&distro=3.25.0",
+            "UID": "11ce77611f3185a2"
+          },
+          "Version": "20261020-r0",
+          "Arch": "aarch64",
+          "SrcName": "ca-certificates",
+          "SrcVersion": "20261020-r0",
+          "Licenses": [
+            "MPL-2.0",
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:a7fefcc426b122ed1cbd1a80a0b491b093ffc7b3",
+          "Digests": [
+            {
+              "Digest": "sha1:a7fefcc426b122ed1cbd1a80a0b491b093ffc7b3",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/ssl/cert.pem",
+            "etc/ssl/certs/ca-certificates.crt",
+            "etc/ssl1.1/cert.pem",
+            "etc/ssl1.1/certs"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libapk@3.0.11-r0",
+          "Name": "libapk",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libapk@3.0.11-r0?arch=aarch64&distro=3.25.0",
+            "UID": "66d55ad2aafec3d7"
+          },
+          "Version": "3.0.11-r0",
+          "Arch": "aarch64",
+          "SrcName": "apk-tools",
+          "SrcVersion": "3.0.11-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "libssl3@3.5.10-r0",
+            "musl@1.2.6-r7",
+            "zlib@1.4-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:1566926fcf53fe0a42101d52f28527ac3d4e10a1",
+          "Digests": [
+            {
+              "Digest": "sha1:1566926fcf53fe0a42101d52f28527ac3d4e10a1",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libapk.so.3.0.0"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libcrypto3@3.5.10-r0",
+          "Name": "libcrypto3",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libcrypto3@3.5.10-r0?arch=aarch64&distro=3.25.0",
+            "UID": "cb3c9f1ca0ce1282"
+          },
+          "Version": "3.5.10-r0",
+          "Arch": "aarch64",
+          "SrcName": "openssl",
+          "SrcVersion": "3.5.10-r0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "DependsOn": [
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:740fd1ccedda94775662c75b09cb1c6c3bd7c2d3",
+          "Digests": [
+            {
+              "Digest": "sha1:740fd1ccedda94775662c75b09cb1c6c3bd7c2d3",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "etc/ssl/ct_log_list.cnf",
+            "etc/ssl/ct_log_list.cnf.dist",
+            "etc/ssl/openssl.cnf",
+            "etc/ssl/openssl.cnf.dist",
+            "usr/lib/libcrypto.so.3",
+            "usr/lib/engines-3/afalg.so",
+            "usr/lib/engines-3/capi.so",
+            "usr/lib/engines-3/loader_attic.so",
+            "usr/lib/engines-3/padlock.so",
+            "usr/lib/ossl-modules/legacy.so"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "libssl3@3.5.10-r0",
+          "Name": "libssl3",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libssl3@3.5.10-r0?arch=aarch64&distro=3.25.0",
+            "UID": "c79acfb3daf1702a"
+          },
+          "Version": "3.5.10-r0",
+          "Arch": "aarch64",
+          "SrcName": "openssl",
+          "SrcVersion": "3.5.10-r0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:0795c00e7b1c600a2be0e9c744b41f830f8ab3f9",
+          "Digests": [
+            {
+              "Digest": "sha1:0795c00e7b1c600a2be0e9c744b41f830f8ab3f9",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libssl.so.3"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "musl@1.2.6-r7",
+          "Name": "musl",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/musl@1.2.6-r7?arch=aarch64&distro=3.25.0",
+            "UID": "6cdc6088d3bed6c8"
+          },
+          "Version": "1.2.6-r7",
+          "Arch": "aarch64",
+          "SrcName": "musl",
+          "SrcVersion": "1.2.6-r7",
+          "Licenses": [
+            "MIT"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:1152ba6bf2df688107a25b97c9d93d8bb113550b",
+          "Digests": [
+            {
+              "Digest": "sha1:1152ba6bf2df688107a25b97c9d93d8bb113550b",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "lib/ld-musl-aarch64.so.1",
+            "lib/libc.musl-aarch64.so.1"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "musl-utils@1.2.6-r7",
+          "Name": "musl-utils",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/musl-utils@1.2.6-r7?arch=aarch64&distro=3.25.0",
+            "UID": "c06fae41ad72f762"
+          },
+          "Version": "1.2.6-r7",
+          "Arch": "aarch64",
+          "SrcName": "musl",
+          "SrcVersion": "1.2.6-r7",
+          "Licenses": [
+            "MIT",
+            "BSD-2-Clause",
+            "GPL-2.0-or-later"
+          ],
+          "DependsOn": [
+            "musl@1.2.6-r7",
+            "scanelf@1.3.11-r0"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:0667611fa414f924561e0e34a5d4444d9a96e47b",
+          "Digests": [
+            {
+              "Digest": "sha1:0667611fa414f924561e0e34a5d4444d9a96e47b",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "sbin/ldconfig",
+            "usr/bin/getconf",
+            "usr/bin/getent",
+            "usr/bin/iconv",
+            "usr/bin/ldd"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "scanelf@1.3.11-r0",
+          "Name": "scanelf",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/scanelf@1.3.11-r0?arch=aarch64&distro=3.25.0",
+            "UID": "97ff14fe65d73b21"
+          },
+          "Version": "1.3.11-r0",
+          "Arch": "aarch64",
+          "SrcName": "pax-utils",
+          "SrcVersion": "1.3.11-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "DependsOn": [
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:9b977e0a7b22db61441d1f84e49e18a69513bea1",
+          "Digests": [
+            {
+              "Digest": "sha1:9b977e0a7b22db61441d1f84e49e18a69513bea1",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/bin/scanelf"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "ssl_client@1.38.0-r9",
+          "Name": "ssl_client",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/ssl_client@1.38.0-r9?arch=aarch64&distro=3.25.0",
+            "UID": "cbe57401878aa1f4"
+          },
+          "Version": "1.38.0-r9",
+          "Arch": "aarch64",
+          "SrcName": "busybox",
+          "SrcVersion": "1.38.0-r9",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "libssl3@3.5.10-r0",
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:4ee7a6d46ac1d490650895ca60d6109285f5779b",
+          "Digests": [
+            {
+              "Digest": "sha1:4ee7a6d46ac1d490650895ca60d6109285f5779b",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/bin/ssl_client"
+          ],
+          "AnalyzedBy": "apk"
+        },
+        {
+          "ID": "zlib@1.4-r0",
+          "Name": "zlib",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/zlib@1.4-r0?arch=aarch64&distro=3.25.0",
+            "UID": "c658581c26b6a15b"
+          },
+          "Version": "1.4-r0",
+          "Arch": "aarch64",
+          "SrcName": "zlib",
+          "SrcVersion": "1.4-r0",
+          "Licenses": [
+            "Zlib"
+          ],
+          "DependsOn": [
+            "musl@1.2.6-r7"
+          ],
+          "Layer": {
+            "Digest": "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "DiffID": "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871"
+          },
+          "Digest": "sha1:3877857422ec311c322edf064f37ca48e5e881a1",
+          "Digests": [
+            {
+              "Digest": "sha1:3877857422ec311c322edf064f37ca48e5e881a1",
+              "Source": "apk-installed-db"
+            }
+          ],
+          "InstalledFiles": [
+            "usr/lib/libz.so.1",
+            "usr/lib/libz.so.1.4"
+          ],
+          "AnalyzedBy": "apk"
+        }
+      ]
+    },
+    {
+      "Target": "usr/local/bin/seed",
+      "Class": "lang-pkgs",
+      "Type": "gobinary",
+      "Packages": [
+        {
+          "ID": "github.com/FCS-Seva/false-positives-rbpo",
+          "Name": "github.com/FCS-Seva/false-positives-rbpo",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/fcs-seva/false-positives-rbpo",
+            "UID": "5c7102f8ee0ef49c"
+          },
+          "Relationship": "root",
+          "DependsOn": [
+            "github.com/jackc/pgpassfile@v1.0.0",
+            "github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
+            "github.com/jackc/pgx/v5@v5.11.0",
+            "github.com/jackc/puddle/v2@v2.2.2",
+            "golang.org/x/crypto@v0.57.0",
+            "golang.org/x/sync@v0.23.0",
+            "golang.org/x/text@v0.42.0",
+            "stdlib@v1.26.11"
+          ],
+          "Layer": {
+            "Digest": "sha256:27a8cc742e3a287b48b6a3f4bbd7cf354761765e05db4785665b8181699ed425",
+            "DiffID": "sha256:e8cb3f38b4ad9a7ba38e69e9eec8ef4c1c86ac82d2172294db5c285d566d39de"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "stdlib@v1.26.11",
+          "Name": "stdlib",
+          "Identifier": {
+            "PURL": "pkg:golang/stdlib@v1.26.11",
+            "UID": "5fa2fb6c70d0c9bf"
+          },
+          "Version": "v1.26.11",
+          "Relationship": "direct",
+          "Layer": {
+            "Digest": "sha256:27a8cc742e3a287b48b6a3f4bbd7cf354761765e05db4785665b8181699ed425",
+            "DiffID": "sha256:e8cb3f38b4ad9a7ba38e69e9eec8ef4c1c86ac82d2172294db5c285d566d39de"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/jackc/pgpassfile@v1.0.0",
+          "Name": "github.com/jackc/pgpassfile",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/jackc/pgpassfile@v1.0.0",
+            "UID": "adb1819bb62c4825"
+          },
+          "Version": "v1.0.0",
+          "Layer": {
+            "Digest": "sha256:27a8cc742e3a287b48b6a3f4bbd7cf354761765e05db4785665b8181699ed425",
+            "DiffID": "sha256:e8cb3f38b4ad9a7ba38e69e9eec8ef4c1c86ac82d2172294db5c285d566d39de"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:ffa1e6ab2d774acdb30aaeb655d346f2d335c1c867f338d218e049ea2729b083",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
+          "Name": "github.com/jackc/pgservicefile",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
+            "UID": "1f49b2f0037e4dbe"
+          },
+          "Version": "v0.0.0-20240606120523-5a60cdf6a761",
+          "Layer": {
+            "Digest": "sha256:27a8cc742e3a287b48b6a3f4bbd7cf354761765e05db4785665b8181699ed425",
+            "DiffID": "sha256:e8cb3f38b4ad9a7ba38e69e9eec8ef4c1c86ac82d2172294db5c285d566d39de"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:882127a287bb525c0e418a4a16105a6cf322e1a3407e83833c414d8809c2971a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/jackc/pgx/v5@v5.11.0",
+          "Name": "github.com/jackc/pgx/v5",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/jackc/pgx/v5@v5.11.0",
+            "UID": "b19b30233138ea52"
+          },
+          "Version": "v5.11.0",
+          "Layer": {
+            "Digest": "sha256:27a8cc742e3a287b48b6a3f4bbd7cf354761765e05db4785665b8181699ed425",
+            "DiffID": "sha256:e8cb3f38b4ad9a7ba38e69e9eec8ef4c1c86ac82d2172294db5c285d566d39de"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:233041b722bd007a9ff7c71cb561627d849c8b6860411fdc779eb0078a7ea208",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/jackc/puddle/v2@v2.2.2",
+          "Name": "github.com/jackc/puddle/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/jackc/puddle/v2@v2.2.2",
+            "UID": "7388cbe622adffd8"
+          },
+          "Version": "v2.2.2",
+          "Layer": {
+            "Digest": "sha256:27a8cc742e3a287b48b6a3f4bbd7cf354761765e05db4785665b8181699ed425",
+            "DiffID": "sha256:e8cb3f38b4ad9a7ba38e69e9eec8ef4c1c86ac82d2172294db5c285d566d39de"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:3d1f27c3e13fd70d062ee4454a68a2a18e94a28329e8a26fd3feb59c1ee2707a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/crypto@v0.57.0",
+          "Name": "golang.org/x/crypto",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/crypto@v0.57.0",
+            "UID": "bce1b5d3fddc83ec"
+          },
+          "Version": "v0.57.0",
+          "Layer": {
+            "Digest": "sha256:27a8cc742e3a287b48b6a3f4bbd7cf354761765e05db4785665b8181699ed425",
+            "DiffID": "sha256:e8cb3f38b4ad9a7ba38e69e9eec8ef4c1c86ac82d2172294db5c285d566d39de"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:dd95428dff06833ef39de47f107455c7af02b5ffb6a6620c3f6505861f5c0ba3",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/sync@v0.23.0",
+          "Name": "golang.org/x/sync",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/sync@v0.23.0",
+            "UID": "6969ec5f1ed00084"
+          },
+          "Version": "v0.23.0",
+          "Layer": {
+            "Digest": "sha256:27a8cc742e3a287b48b6a3f4bbd7cf354761765e05db4785665b8181699ed425",
+            "DiffID": "sha256:e8cb3f38b4ad9a7ba38e69e9eec8ef4c1c86ac82d2172294db5c285d566d39de"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:29a99e1087dcd48925b99c9758b9f7f56778b5445ce866c28884868999b66d09",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/text@v0.42.0",
+          "Name": "golang.org/x/text",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/text@v0.42.0",
+            "UID": "79c1cd9707df696d"
+          },
+          "Version": "v0.42.0",
+          "Layer": {
+            "Digest": "sha256:27a8cc742e3a287b48b6a3f4bbd7cf354761765e05db4785665b8181699ed425",
+            "DiffID": "sha256:e8cb3f38b4ad9a7ba38e69e9eec8ef4c1c86ac82d2172294db5c285d566d39de"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:25b3995e07de08f53d81a715b5896226a3a10fece1ac4a8ae0b7dda6695466a2",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        }
+      ],
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "GO-2026-5932",
+          "PkgID": "golang.org/x/crypto@v0.57.0",
+          "PkgName": "golang.org/x/crypto",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/golang.org/x/crypto@v0.57.0",
+            "UID": "bce1b5d3fddc83ec"
+          },
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.58.1-0.20261009181718-2f1f834330b2",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:27a8cc742e3a287b48b6a3f4bbd7cf354761765e05db4785665b8181699ed425",
+            "DiffID": "sha256:e8cb3f38b4ad9a7ba38e69e9eec8ef4c1c86ac82d2172294db5c285d566d39de"
+          },
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Fingerprint": "sha256:ed7bfb6e69260ef8ece5551f16ed4af496aa8d8f177ccfb89761be326503d9fb",
+          "Title": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues",
+          "Description": "The golang.org/x/crypto/openpgp package is unsafe by design, has numerous known security issues, is not maintained, and should not be used.\n\nIf you are required to interoperate with OpenPGP systems and need a maintained package, consider github.com/ProtonMail/go-crypto/openpgp which is a maintained fork that aims to be a drop-in replacement for this package.",
+          "Severity": "UNKNOWN",
+          "References": [
+            "https://go.dev/issue/44226",
+            "https://go.dev/issue/81227",
+            "https://pkg.go.dev/vuln/GO-2026-5932"
+          ]
+        }
+      ]
+    },
+    {
+      "Target": "usr/local/bin/server",
+      "Class": "lang-pkgs",
+      "Type": "gobinary",
+      "Packages": [
+        {
+          "ID": "github.com/FCS-Seva/false-positives-rbpo",
+          "Name": "github.com/FCS-Seva/false-positives-rbpo",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/fcs-seva/false-positives-rbpo",
+            "UID": "901a228080e0effa"
+          },
+          "Relationship": "root",
+          "DependsOn": [
+            "github.com/golang-jwt/jwt/v5@v5.4.0",
+            "github.com/jackc/pgpassfile@v1.0.0",
+            "github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
+            "github.com/jackc/pgx/v5@v5.11.0",
+            "github.com/jackc/puddle/v2@v2.2.2",
+            "golang.org/x/crypto@v0.57.0",
+            "golang.org/x/sync@v0.23.0",
+            "golang.org/x/text@v0.42.0",
+            "stdlib@v1.26.11"
+          ],
+          "Layer": {
+            "Digest": "sha256:cc94a348a2058aa4eb19b6a088daba5e18c3727a4678b19c331412a85cf8b455",
+            "DiffID": "sha256:57492e6028fab9df2d1ef387f6226ea0e9712c071fbddcb24c2b919a186a4576"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "stdlib@v1.26.11",
+          "Name": "stdlib",
+          "Identifier": {
+            "PURL": "pkg:golang/stdlib@v1.26.11",
+            "UID": "485c430f51f82c30"
+          },
+          "Version": "v1.26.11",
+          "Relationship": "direct",
+          "Layer": {
+            "Digest": "sha256:cc94a348a2058aa4eb19b6a088daba5e18c3727a4678b19c331412a85cf8b455",
+            "DiffID": "sha256:57492e6028fab9df2d1ef387f6226ea0e9712c071fbddcb24c2b919a186a4576"
+          },
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/golang-jwt/jwt/v5@v5.4.0",
+          "Name": "github.com/golang-jwt/jwt/v5",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.4.0",
+            "UID": "3bda6a9bd6157e27"
+          },
+          "Version": "v5.4.0",
+          "Layer": {
+            "Digest": "sha256:cc94a348a2058aa4eb19b6a088daba5e18c3727a4678b19c331412a85cf8b455",
+            "DiffID": "sha256:57492e6028fab9df2d1ef387f6226ea0e9712c071fbddcb24c2b919a186a4576"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:8c9378cc31233ae2eb7f9f03edf10660cad60e219ccccb7e21abc798273c96f3",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/jackc/pgpassfile@v1.0.0",
+          "Name": "github.com/jackc/pgpassfile",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/jackc/pgpassfile@v1.0.0",
+            "UID": "b2bfb98be9c4ef4a"
+          },
+          "Version": "v1.0.0",
+          "Layer": {
+            "Digest": "sha256:cc94a348a2058aa4eb19b6a088daba5e18c3727a4678b19c331412a85cf8b455",
+            "DiffID": "sha256:57492e6028fab9df2d1ef387f6226ea0e9712c071fbddcb24c2b919a186a4576"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:ffa1e6ab2d774acdb30aaeb655d346f2d335c1c867f338d218e049ea2729b083",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
+          "Name": "github.com/jackc/pgservicefile",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
+            "UID": "ff29fc79138bd3f5"
+          },
+          "Version": "v0.0.0-20240606120523-5a60cdf6a761",
+          "Layer": {
+            "Digest": "sha256:cc94a348a2058aa4eb19b6a088daba5e18c3727a4678b19c331412a85cf8b455",
+            "DiffID": "sha256:57492e6028fab9df2d1ef387f6226ea0e9712c071fbddcb24c2b919a186a4576"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:882127a287bb525c0e418a4a16105a6cf322e1a3407e83833c414d8809c2971a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/jackc/pgx/v5@v5.11.0",
+          "Name": "github.com/jackc/pgx/v5",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/jackc/pgx/v5@v5.11.0",
+            "UID": "466f0ba269d4301"
+          },
+          "Version": "v5.11.0",
+          "Layer": {
+            "Digest": "sha256:cc94a348a2058aa4eb19b6a088daba5e18c3727a4678b19c331412a85cf8b455",
+            "DiffID": "sha256:57492e6028fab9df2d1ef387f6226ea0e9712c071fbddcb24c2b919a186a4576"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:233041b722bd007a9ff7c71cb561627d849c8b6860411fdc779eb0078a7ea208",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "github.com/jackc/puddle/v2@v2.2.2",
+          "Name": "github.com/jackc/puddle/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/jackc/puddle/v2@v2.2.2",
+            "UID": "e9a67a1b208e7f5b"
+          },
+          "Version": "v2.2.2",
+          "Layer": {
+            "Digest": "sha256:cc94a348a2058aa4eb19b6a088daba5e18c3727a4678b19c331412a85cf8b455",
+            "DiffID": "sha256:57492e6028fab9df2d1ef387f6226ea0e9712c071fbddcb24c2b919a186a4576"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:3d1f27c3e13fd70d062ee4454a68a2a18e94a28329e8a26fd3feb59c1ee2707a",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/crypto@v0.57.0",
+          "Name": "golang.org/x/crypto",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/crypto@v0.57.0",
+            "UID": "f3e4219d3ffda493"
+          },
+          "Version": "v0.57.0",
+          "Layer": {
+            "Digest": "sha256:cc94a348a2058aa4eb19b6a088daba5e18c3727a4678b19c331412a85cf8b455",
+            "DiffID": "sha256:57492e6028fab9df2d1ef387f6226ea0e9712c071fbddcb24c2b919a186a4576"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:dd95428dff06833ef39de47f107455c7af02b5ffb6a6620c3f6505861f5c0ba3",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/sync@v0.23.0",
+          "Name": "golang.org/x/sync",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/sync@v0.23.0",
+            "UID": "8278eb2a9023e0df"
+          },
+          "Version": "v0.23.0",
+          "Layer": {
+            "Digest": "sha256:cc94a348a2058aa4eb19b6a088daba5e18c3727a4678b19c331412a85cf8b455",
+            "DiffID": "sha256:57492e6028fab9df2d1ef387f6226ea0e9712c071fbddcb24c2b919a186a4576"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:29a99e1087dcd48925b99c9758b9f7f56778b5445ce866c28884868999b66d09",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        },
+        {
+          "ID": "golang.org/x/text@v0.42.0",
+          "Name": "golang.org/x/text",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/text@v0.42.0",
+            "UID": "ff29216e4abbd022"
+          },
+          "Version": "v0.42.0",
+          "Layer": {
+            "Digest": "sha256:cc94a348a2058aa4eb19b6a088daba5e18c3727a4678b19c331412a85cf8b455",
+            "DiffID": "sha256:57492e6028fab9df2d1ef387f6226ea0e9712c071fbddcb24c2b919a186a4576"
+          },
+          "Digests": [
+            {
+              "Digest": "sha256:25b3995e07de08f53d81a715b5896226a3a10fece1ac4a8ae0b7dda6695466a2",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gobinary"
+        }
+      ],
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "GO-2026-5932",
+          "PkgID": "golang.org/x/crypto@v0.57.0",
+          "PkgName": "golang.org/x/crypto",
+          "PkgIdentifier": {
+            "PURL": "pkg:golang/golang.org/x/crypto@v0.57.0",
+            "UID": "f3e4219d3ffda493"
+          },
+          "InstalledVersion": "v0.57.0",
+          "FixedVersion": "0.58.1-0.20261009181718-2f1f834330b2",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:cc94a348a2058aa4eb19b6a088daba5e18c3727a4678b19c331412a85cf8b455",
+            "DiffID": "sha256:57492e6028fab9df2d1ef387f6226ea0e9712c071fbddcb24c2b919a186a4576"
+          },
+          "DataSource": {
+            "ID": "govulndb",
+            "Name": "The Go Vulnerability Database",
+            "URL": "https://pkg.go.dev/vuln/"
+          },
+          "Fingerprint": "sha256:b300421d5495565aed771f70948d87077d64ebea2547b5325eccbfe55a6da352",
+          "Title": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues",
+          "Description": "The golang.org/x/crypto/openpgp package is unsafe by design, has numerous known security issues, is not maintained, and should not be used.\n\nIf you are required to interoperate with OpenPGP systems and need a maintained package, consider github.com/ProtonMail/go-crypto/openpgp which is a maintained fork that aims to be a drop-in replacement for this package.",
+          "Severity": "UNKNOWN",
+          "References": [
+            "https://go.dev/issue/44226",
+            "https://go.dev/issue/81227",
+            "https://pkg.go.dev/vuln/GO-2026-5932"
+          ]
+        }
+      ]
+    }
+  ]
+}

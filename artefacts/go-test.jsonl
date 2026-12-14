@@ -1,0 +1,139 @@
+{"Time":"2026-12-06T18:37:51.308968+03:00","Action":"start","Package":"github.com/FCS-Seva/false-positives-rbpo/cmd/seed"}
+{"Time":"2026-12-06T18:37:51.309864+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/cmd/seed","Output":"?   \tgithub.com/FCS-Seva/false-positives-rbpo/cmd/seed\t[no test files]\n"}
+{"Time":"2026-12-06T18:37:51.309878+03:00","Action":"skip","Package":"github.com/FCS-Seva/false-positives-rbpo/cmd/seed","Elapsed":0.002}
+{"Time":"2026-12-06T18:37:51.435058+03:00","Action":"start","Package":"github.com/FCS-Seva/false-positives-rbpo/cmd/server"}
+{"Time":"2026-12-06T18:37:51.435087+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/cmd/server","Output":"?   \tgithub.com/FCS-Seva/false-positives-rbpo/cmd/server\t[no test files]\n"}
+{"Time":"2026-12-06T18:37:51.435095+03:00","Action":"skip","Package":"github.com/FCS-Seva/false-positives-rbpo/cmd/server","Elapsed":0}
+{"Time":"2026-12-06T18:37:52.333206+03:00","Action":"start","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api"}
+{"Time":"2026-12-06T18:37:52.333291+03:00","Action":"start","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/database"}
+{"Time":"2026-12-06T18:37:52.33334+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/database","Output":"?   \tgithub.com/FCS-Seva/false-positives-rbpo/internal/database\t[no test files]\n"}
+{"Time":"2026-12-06T18:37:52.333398+03:00","Action":"skip","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/database","Elapsed":0}
+{"Time":"2026-12-06T18:37:52.3334+03:00","Action":"start","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/password"}
+{"Time":"2026-12-06T18:37:52.333438+03:00","Action":"start","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/seed"}
+{"Time":"2026-12-06T18:37:52.333449+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/seed","Output":"?   \tgithub.com/FCS-Seva/false-positives-rbpo/internal/seed\t[no test files]\n"}
+{"Time":"2026-12-06T18:37:52.333453+03:00","Action":"skip","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/seed","Elapsed":0}
+{"Time":"2026-12-06T18:37:52.333462+03:00","Action":"start","Package":"github.com/FCS-Seva/false-positives-rbpo/migrations"}
+{"Time":"2026-12-06T18:37:52.333466+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/migrations","Output":"?   \tgithub.com/FCS-Seva/false-positives-rbpo/migrations\t[no test files]\n"}
+{"Time":"2026-12-06T18:37:52.333468+03:00","Action":"skip","Package":"github.com/FCS-Seva/false-positives-rbpo/migrations","Elapsed":0}
+{"Time":"2026-12-06T18:37:53.360521+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/password","Test":"TestSaltAndVerification"}
+{"Time":"2026-12-06T18:37:53.360592+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/password","Test":"TestSaltAndVerification","Output":"=== RUN   TestSaltAndVerification\n"}
+{"Time":"2026-12-06T18:37:53.908683+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPTickets"}
+{"Time":"2026-12-06T18:37:53.908765+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPTickets","Output":"=== RUN   TestHTTPTickets\n"}
+{"Time":"2026-12-06T18:37:54.035077+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/password","Test":"TestSaltAndVerification","Output":"--- PASS: TestSaltAndVerification (0.67s)\n"}
+{"Time":"2026-12-06T18:37:54.035115+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/password","Test":"TestSaltAndVerification","Elapsed":0.67}
+{"Time":"2026-12-06T18:37:54.03514+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/password","Test":"TestMalformedHashesFailClosed"}
+{"Time":"2026-12-06T18:37:54.035145+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/password","Test":"TestMalformedHashesFailClosed","Output":"=== RUN   TestMalformedHashesFailClosed\n"}
+{"Time":"2026-12-06T18:37:54.035239+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/password","Test":"TestMalformedHashesFailClosed","Output":"--- PASS: TestMalformedHashesFailClosed (0.00s)\n"}
+{"Time":"2026-12-06T18:37:54.03525+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/password","Test":"TestMalformedHashesFailClosed","Elapsed":0}
+{"Time":"2026-12-06T18:37:54.035253+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/password","Output":"PASS\n"}
+{"Time":"2026-12-06T18:37:54.041448+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/password","Output":"ok  \tgithub.com/FCS-Seva/false-positives-rbpo/internal/password\t1.708s\n"}
+{"Time":"2026-12-06T18:37:54.04147+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/password","Elapsed":1.708}
+{"Time":"2026-12-06T18:37:55.902914+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPTickets","Output":"--- PASS: TestHTTPTickets (1.99s)\n"}
+{"Time":"2026-12-06T18:37:55.903135+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPTickets","Elapsed":1.99}
+{"Time":"2026-12-06T18:37:55.903165+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPAuthentication"}
+{"Time":"2026-12-06T18:37:55.903175+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPAuthentication","Output":"=== RUN   TestHTTPAuthentication\n"}
+{"Time":"2026-12-06T18:37:57.716078+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPAuthentication","Output":"--- PASS: TestHTTPAuthentication (1.81s)\n"}
+{"Time":"2026-12-06T18:37:57.716116+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPAuthentication","Elapsed":1.81}
+{"Time":"2026-12-06T18:37:57.716138+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites"}
+{"Time":"2026-12-06T18:37:57.71614+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites\n"}
+{"Time":"2026-12-06T18:37:58.542645+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/empty"}
+{"Time":"2026-12-06T18:37:58.542696+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/empty","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/empty\n"}
+{"Time":"2026-12-06T18:37:58.544124+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/empty","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/empty (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.544143+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/empty","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.54418+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/blank"}
+{"Time":"2026-12-06T18:37:58.544182+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/blank","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/blank\n"}
+{"Time":"2026-12-06T18:37:58.545083+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/blank","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/blank (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.545098+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/blank","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.545104+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/type"}
+{"Time":"2026-12-06T18:37:58.54512+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/type","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/type\n"}
+{"Time":"2026-12-06T18:37:58.547034+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/type","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/type (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.547046+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/type","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.54705+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/null"}
+{"Time":"2026-12-06T18:37:58.547052+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/null","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/null\n"}
+{"Time":"2026-12-06T18:37:58.547881+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/null","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/null (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.547894+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/null","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.547897+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/author"}
+{"Time":"2026-12-06T18:37:58.5479+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/author","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/author\n"}
+{"Time":"2026-12-06T18:37:58.548691+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/author","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/author (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.548703+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/author","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.548706+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/role"}
+{"Time":"2026-12-06T18:37:58.548708+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/role","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/role\n"}
+{"Time":"2026-12-06T18:37:58.551355+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/role","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/role (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.551378+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/role","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.55139+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/status"}
+{"Time":"2026-12-06T18:37:58.551393+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/status","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/status\n"}
+{"Time":"2026-12-06T18:37:58.552059+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/status","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/status (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.552076+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/status","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.552079+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/assignee"}
+{"Time":"2026-12-06T18:37:58.552126+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/assignee","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/assignee\n"}
+{"Time":"2026-12-06T18:37:58.552727+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/assignee","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/assignee (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.552735+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/assignee","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.552739+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/time"}
+{"Time":"2026-12-06T18:37:58.552741+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/time","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/time\n"}
+{"Time":"2026-12-06T18:37:58.554215+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/time","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/time (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.554226+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/time","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.55423+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/version"}
+{"Time":"2026-12-06T18:37:58.554232+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/version","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/version\n"}
+{"Time":"2026-12-06T18:37:58.554872+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/version","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/version (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.554878+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/version","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.554897+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/trailing"}
+{"Time":"2026-12-06T18:37:58.554903+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/trailing","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/trailing\n"}
+{"Time":"2026-12-06T18:37:58.555709+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/trailing","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/trailing (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.555718+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/trailing","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.55572+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/syntax"}
+{"Time":"2026-12-06T18:37:58.555722+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/syntax","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/syntax\n"}
+{"Time":"2026-12-06T18:37:58.556705+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/syntax","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/syntax (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.556716+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/syntax","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.556718+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/utf8"}
+{"Time":"2026-12-06T18:37:58.556719+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/utf8","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/utf8\n"}
+{"Time":"2026-12-06T18:37:58.55768+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/utf8","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/utf8 (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.557691+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/utf8","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.557695+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/nul"}
+{"Time":"2026-12-06T18:37:58.557696+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/nul","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/nul\n"}
+{"Time":"2026-12-06T18:37:58.558098+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/nul","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/nul (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.558104+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/nul","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.558106+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/long-title"}
+{"Time":"2026-12-06T18:37:58.558108+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/long-title","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/long-title\n"}
+{"Time":"2026-12-06T18:37:58.558709+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/long-title","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/long-title (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.558725+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/long-title","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.558728+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/long-description"}
+{"Time":"2026-12-06T18:37:58.558729+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/long-description","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/long-description\n"}
+{"Time":"2026-12-06T18:37:58.559738+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/long-description","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/long-description (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.559749+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/long-description","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.559754+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/oversized"}
+{"Time":"2026-12-06T18:37:58.559755+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/oversized","Output":"=== RUN   TestHTTPRejectsInputWithoutWrites/oversized\n"}
+{"Time":"2026-12-06T18:37:58.560538+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/oversized","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites/oversized (0.00s)\n"}
+{"Time":"2026-12-06T18:37:58.560601+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites/oversized","Elapsed":0}
+{"Time":"2026-12-06T18:37:58.578574+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites","Output":"--- PASS: TestHTTPRejectsInputWithoutWrites (0.86s)\n"}
+{"Time":"2026-12-06T18:37:58.578596+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPRejectsInputWithoutWrites","Elapsed":0.86}
+{"Time":"2026-12-06T18:37:58.578623+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestSeedRevokesSessionsPreservesTickets"}
+{"Time":"2026-12-06T18:37:58.578635+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestSeedRevokesSessionsPreservesTickets","Output":"=== RUN   TestSeedRevokesSessionsPreservesTickets\n"}
+{"Time":"2026-12-06T18:38:00.555333+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestSeedRevokesSessionsPreservesTickets","Output":"--- PASS: TestSeedRevokesSessionsPreservesTickets (1.98s)\n"}
+{"Time":"2026-12-06T18:38:00.555365+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestSeedRevokesSessionsPreservesTickets","Elapsed":1.98}
+{"Time":"2026-12-06T18:38:00.55537+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPDatabaseFailureDoesNotGrantAccess"}
+{"Time":"2026-12-06T18:38:00.555372+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPDatabaseFailureDoesNotGrantAccess","Output":"=== RUN   TestHTTPDatabaseFailureDoesNotGrantAccess\n"}
+{"Time":"2026-12-06T18:38:01.643566+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPDatabaseFailureDoesNotGrantAccess","Output":"--- PASS: TestHTTPDatabaseFailureDoesNotGrantAccess (1.09s)\n"}
+{"Time":"2026-12-06T18:38:01.643608+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestHTTPDatabaseFailureDoesNotGrantAccess","Elapsed":1.09}
+{"Time":"2026-12-06T18:38:01.643618+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestAccessTokenClaims"}
+{"Time":"2026-12-06T18:38:01.643635+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestAccessTokenClaims","Output":"=== RUN   TestAccessTokenClaims\n"}
+{"Time":"2026-12-06T18:38:01.64365+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestAccessTokenClaims","Output":"--- PASS: TestAccessTokenClaims (0.00s)\n"}
+{"Time":"2026-12-06T18:38:01.643658+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestAccessTokenClaims","Elapsed":0}
+{"Time":"2026-12-06T18:38:01.643664+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestAccessTokenRejectsExpiredClaims"}
+{"Time":"2026-12-06T18:38:01.643668+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestAccessTokenRejectsExpiredClaims","Output":"=== RUN   TestAccessTokenRejectsExpiredClaims\n"}
+{"Time":"2026-12-06T18:38:01.643681+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestAccessTokenRejectsExpiredClaims","Output":"--- PASS: TestAccessTokenRejectsExpiredClaims (0.00s)\n"}
+{"Time":"2026-12-06T18:38:01.643683+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestAccessTokenRejectsExpiredClaims","Elapsed":0}
+{"Time":"2026-12-06T18:38:01.643684+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestTicketLifecycle"}
+{"Time":"2026-12-06T18:38:01.643686+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestTicketLifecycle","Output":"=== RUN   TestTicketLifecycle\n"}
+{"Time":"2026-12-06T18:38:03.533636+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestTicketLifecycle","Output":"--- PASS: TestTicketLifecycle (1.89s)\n"}
+{"Time":"2026-12-06T18:38:03.533723+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestTicketLifecycle","Elapsed":1.89}
+{"Time":"2026-12-06T18:38:03.533738+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestConcurrentClaims"}
+{"Time":"2026-12-06T18:38:03.53374+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestConcurrentClaims","Output":"=== RUN   TestConcurrentClaims\n"}
+{"Time":"2026-12-06T18:38:05.174574+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestConcurrentClaims","Output":"--- PASS: TestConcurrentClaims (1.64s)\n"}
+{"Time":"2026-12-06T18:38:05.174604+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestConcurrentClaims","Elapsed":1.64}
+{"Time":"2026-12-06T18:38:05.174628+03:00","Action":"run","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestTicketTransitionRollsBackOnHistoryFailure"}
+{"Time":"2026-12-06T18:38:05.174644+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestTicketTransitionRollsBackOnHistoryFailure","Output":"=== RUN   TestTicketTransitionRollsBackOnHistoryFailure\n"}
+{"Time":"2026-12-06T18:38:10.768128+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestTicketTransitionRollsBackOnHistoryFailure","Output":"--- PASS: TestTicketTransitionRollsBackOnHistoryFailure (5.59s)\n"}
+{"Time":"2026-12-06T18:38:10.768157+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Test":"TestTicketTransitionRollsBackOnHistoryFailure","Elapsed":5.59}
+{"Time":"2026-12-06T18:38:10.768174+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Output":"PASS\n"}
+{"Time":"2026-12-06T18:38:10.773131+03:00","Action":"output","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Output":"ok  \tgithub.com/FCS-Seva/false-positives-rbpo/internal/api\t18.440s\n"}
+{"Time":"2026-12-06T18:38:10.773155+03:00","Action":"pass","Package":"github.com/FCS-Seva/false-positives-rbpo/internal/api","Elapsed":18.44}

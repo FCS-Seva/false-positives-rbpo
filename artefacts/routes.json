@@ -1,0 +1,172 @@
+{
+  "analysis": "Сопоставление сохранённого трафика ZAP с контрактом и маршрутами API.",
+  "contract": [
+    "GET /health",
+    "GET /ready",
+    "POST /login",
+    "GET /me",
+    "POST /logout",
+    "POST /tickets",
+    "GET /tickets",
+    "GET /tickets/{id}",
+    "GET /queue",
+    "POST /tickets/{id}/claim",
+    "POST /tickets/{id}/close",
+    "POST /tickets/{id}/reopen",
+    "GET /tickets/{id}/messages",
+    "POST /tickets/{id}/messages",
+    "GET /tickets/{id}/notes",
+    "POST /tickets/{id}/notes",
+    "GET /tickets/{id}/history"
+  ],
+  "registered": [
+    "GET /health",
+    "GET /ready",
+    "POST /login",
+    "POST /logout",
+    "GET /me",
+    "POST /tickets",
+    "GET /tickets",
+    "GET /tickets/{id}",
+    "GET /queue",
+    "POST /tickets/{id}/claim",
+    "POST /tickets/{id}/close",
+    "POST /tickets/{id}/reopen",
+    "GET /tickets/{id}/history",
+    "GET /tickets/{id}/messages",
+    "POST /tickets/{id}/messages",
+    "GET /tickets/{id}/notes",
+    "POST /tickets/{id}/notes"
+  ],
+  "observations_by_route": {
+    "GET /health": [
+      {
+        "role": "anonymous",
+        "status": 200
+      }
+    ],
+    "GET /ready": [
+      {
+        "role": "anonymous",
+        "status": 200
+      }
+    ],
+    "GET /me": [
+      {
+        "role": "anonymous",
+        "status": 401
+      },
+      {
+        "role": "requester",
+        "status": 200
+      },
+      {
+        "role": "specialist",
+        "status": 200
+      }
+    ],
+    "POST /login": [
+      {
+        "role": "requester",
+        "status": 200
+      },
+      {
+        "role": "specialist",
+        "status": 200
+      }
+    ],
+    "POST /tickets": [
+      {
+        "role": "requester",
+        "status": 201
+      }
+    ],
+    "GET /queue": [
+      {
+        "role": "specialist",
+        "status": 200
+      }
+    ],
+    "POST /tickets/{id}/claim": [
+      {
+        "role": "specialist",
+        "status": 200
+      }
+    ],
+    "GET /tickets/{id}": [
+      {
+        "role": "requester",
+        "status": 200
+      }
+    ],
+    "POST /tickets/{id}/messages": [
+      {
+        "role": "requester",
+        "status": 201
+      }
+    ],
+    "GET /tickets/{id}/messages": [
+      {
+        "role": "specialist",
+        "status": 200
+      }
+    ],
+    "POST /tickets/{id}/notes": [
+      {
+        "role": "specialist",
+        "status": 201
+      }
+    ],
+    "GET /tickets/{id}/notes": [
+      {
+        "role": "specialist",
+        "status": 200
+      }
+    ],
+    "POST /tickets/{id}/close": [
+      {
+        "role": "specialist",
+        "status": 200
+      }
+    ],
+    "POST /tickets/{id}/reopen": [
+      {
+        "role": "requester",
+        "status": 200
+      }
+    ],
+    "GET /tickets": [
+      {
+        "role": "requester",
+        "status": 200
+      },
+      {
+        "role": "specialist",
+        "status": 200
+      }
+    ],
+    "GET /tickets/{id}/history": [
+      {
+        "role": "requester",
+        "status": 200
+      }
+    ],
+    "POST /logout": [
+      {
+        "role": "requester",
+        "status": 200
+      },
+      {
+        "role": "specialist",
+        "status": 200
+      }
+    ]
+  },
+  "http_checks": 22,
+  "unique_routes": 17,
+  "sources": {
+    "API.md": "087e13fc6484485bc97367564513ab2860a1d1e8f773017e8173fc3ada0eba78",
+    "internal/api/server.go": "4cf2d1e37d139f018ba296df5350bc3f99f3623fbf60b60ad3a6611ac071fcd3",
+    "artefacts/dast-passive.json": "62478fff56b0e6918ab5fddd0842d4202ae21a324d053b4dfe043d853c59987b"
+  }
+}
