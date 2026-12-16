@@ -1,0 +1,354 @@
+{
+  "started_at_utc": "2026-12-06T15:41:03.163138+00:00",
+  "git_head": "1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd",
+  "worktree_clean": true,
+  "app_image_id": "sha256:9282c8134c3cd13c048e7165d3ce0fc6accb2b26ae160b823a6acd3a8ad2cf3b",
+  "app_image_tag": "helpdesk:1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd-native",
+  "app_image_revision_label": "1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd",
+  "app_platform": "linux/arm64",
+  "postgres_image_id": "sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71",
+  "zap_image": "ghcr.io/zaproxy/zaproxy:stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+  "zap_image_id": "sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+  "zap_platform": "linux/arm64",
+  "docker_compose": "Docker Compose version v2.40.3-desktop.1",
+  "network": {
+    "internal": true,
+    "published_ports": [],
+    "compose_override": "services:\n  api:\n    ports: !reset []\nnetworks:\n  default:\n    internal: true\n"
+  },
+  "source_files_sha256": {
+    ".docker/init-db.sh": "5dd379aee80d27cdc30db424b64ec25dab7a9bd806ea50119ce5bfa2a134ce16",
+    ".dockerignore": "7ead56d6af0fd22b341a09377e38d76b0d5743ee31732d5cea440cbaccac27ce",
+    "Dockerfile": "bbfb30abead6eaa587c8ce54e37348b0721bb4e53528b0be78f32114b8ae4297",
+    "cmd/seed/main.go": "e8b4bc8a650033068d1564e36818e2e5fbad5be89bf16acefdcfe60306b08b30",
+    "cmd/server/main.go": "bb0f83d3615e8c8c0aae4cbe8c30ee105d5b23141e7e16d92d834e22cdf9b408",
+    "compose.yaml": "971724c31c1688fcdc0055d43c7cd5c698d54bdc7e8c441d4c7b88f991923dbb",
+    "go.mod": "7e34620521b5eb577d985910b1d9d252288e062a10451aa88efac14a23a814be",
+    "go.sum": "84141b9b83d40ed3fd85141419d391f597a1a495a288f3af3f45de5f3d64381c",
+    "internal/api/auth.go": "a83de7b6c105ce483be845dc4e4bd169237d40cb0d30c4a63f4c82f53cd81b92",
+    "internal/api/input.go": "2099d79544fafd3ed223d274a748829e12bed0085945f9ddfdb2d74d2cfc1d33",
+    "internal/api/integration_test.go": "a491732bb1355f153b8b857c7a60ca6f948b2a9cadde9b6f600c90ea5b4f5afc",
+    "internal/api/jwt.go": "d54399c5bbbd6bc9fa7afb7956910333d3bc888828ddb6863770c73c9dea5666",
+    "internal/api/jwt_test.go": "873b94e909f82b61c451c95ef90341748b6d8cf036102fb9b485bdd12c052f62",
+    "internal/api/server.go": "4cf2d1e37d139f018ba296df5350bc3f99f3623fbf60b60ad3a6611ac071fcd3",
+    "internal/api/ticket_entries.go": "0eeaf40ae436881d39b0f3adaa583c9ae135c2fd6b8a321bc04e75b7171304e7",
+    "internal/api/ticket_workflow.go": "d3e365d98eba99cd6787c1130b62459f325515161f8188ced1f03dc2a6b18d81",
+    "internal/api/ticket_workflow_test.go": "06a5811e580464c10f6d824c96f1f674dab4dd31bcb32c78161088ce32250cf6",
+    "internal/api/tickets.go": "7da3b7915fa252ffa71e094966390965279690738d91ba957118d52f917f9431",
+    "internal/database/database.go": "973df1fbaa1d26ffa68e63d5f1b6a7eadddfac0269b022fc6721a83a24c46afd",
+    "internal/password/password.go": "95e6e613d0da53a0f69ae29fa8b1ec54c0b349acd17b8aaac644eb87dcc4d510",
+    "internal/password/password_test.go": "0ed994f09d25426e6243856a30d9ebd4c3f9ca679629d448c30db07d4eb0b85b",
+    "internal/seed/seed.go": "06f1ecd845c5f873afa1511ee3a884b4c9a0d5e1628a93c7ba0e7dacdc30ffaf",
+    "migrations/001_initial.sql": "ff71e3d0c9d75a0ee8ecc3351bb45f31962c3a2e9962e423cc63a4f7a0120283",
+    "migrations/002_ticket_workflow.sql": "1f2852f226624a5186c86f78dbb80838492438f5ce96d70a5311b9e593973bbb",
+    "migrations/migrations.go": "3b387843adf2d8023febb590add5d14fbcd7eab32c72628aef2aaecf0b48e79f",
+    "scripts/passive_dast.py": "73b57d99349c30d71a95da2c98e9f41b361e02876402c5ac07916e31aa03c427"
+  },
+  "observation": {
+    "scope": "http://api:8080",
+    "zap_version": "2.17.1",
+    "mode": "safe",
+    "passive_queue_remaining": 0,
+    "proxy_messages": 25,
+    "http_checks": [
+      {
+        "role": "anonymous",
+        "method": "GET",
+        "path": "/health",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "anonymous",
+        "method": "GET",
+        "path": "/ready",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "anonymous",
+        "method": "GET",
+        "path": "/me",
+        "status": 401,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "requester",
+        "method": "POST",
+        "path": "/login",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "requester",
+        "method": "GET",
+        "path": "/me",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "specialist",
+        "method": "POST",
+        "path": "/login",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "specialist",
+        "method": "GET",
+        "path": "/me",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "requester",
+        "method": "POST",
+        "path": "/tickets",
+        "status": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "specialist",
+        "method": "GET",
+        "path": "/queue",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "specialist",
+        "method": "POST",
+        "path": "/tickets/1/claim",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "requester",
+        "method": "GET",
+        "path": "/tickets/1",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "requester",
+        "method": "POST",
+        "path": "/tickets/1/messages",
+        "status": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "specialist",
+        "method": "GET",
+        "path": "/tickets/1/messages",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "specialist",
+        "method": "POST",
+        "path": "/tickets/1/notes",
+        "status": 201,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "specialist",
+        "method": "GET",
+        "path": "/tickets/1/notes",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "specialist",
+        "method": "POST",
+        "path": "/tickets/1/close",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "requester",
+        "method": "POST",
+        "path": "/tickets/1/reopen",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "requester",
+        "method": "GET",
+        "path": "/tickets",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "specialist",
+        "method": "GET",
+        "path": "/tickets",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "requester",
+        "method": "GET",
+        "path": "/tickets/1/history",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "requester",
+        "method": "POST",
+        "path": "/logout",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      },
+      {
+        "role": "specialist",
+        "method": "POST",
+        "path": "/logout",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        }
+      }
+    ],
+    "alert_count": 3,
+    "alerts": [
+      {
+        "path": "/login",
+        "id": "0",
+        "pluginId": "10111",
+        "alertRef": "10111",
+        "name": "Authentication Request Identified",
+        "risk": "Informational",
+        "confidence": "High",
+        "method": "POST",
+        "cweid": "-1",
+        "wascid": "-1",
+        "messageId": "5"
+      },
+      {
+        "path": "/login",
+        "id": "1",
+        "pluginId": "10112",
+        "alertRef": "10112",
+        "name": "Session Management Response Identified",
+        "risk": "Informational",
+        "confidence": "Medium",
+        "method": "POST",
+        "cweid": "-1",
+        "wascid": "-1",
+        "messageId": "5"
+      },
+      {
+        "path": "/login",
+        "id": "2",
+        "pluginId": "10111",
+        "alertRef": "10111",
+        "name": "Authentication Request Identified",
+        "risk": "Informational",
+        "confidence": "High",
+        "method": "POST",
+        "cweid": "-1",
+        "wascid": "-1",
+        "messageId": "7"
+      }
+    ],
+    "omitted": "Request/response bodies, authorization, cookies, query parameters, and alert evidence text."
+  },
+  "local_observer_startup_override": {
+    "setting": "Only the disposable ZAP startup readiness polling budget changed.",
+    "repository_poll_attempts": 90,
+    "local_poll_attempts": 300,
+    "poll_delay_seconds": 1,
+    "replacement": {
+      "repository": "for _ in range(90):",
+      "executed": "for _ in range(300):"
+    },
+    "repository_script_sha256": "73b57d99349c30d71a95da2c98e9f41b361e02876402c5ac07916e31aa03c427",
+    "executed_observer_sha256": "947695a66e2be94e8048ef22d5307ef87469bd609c981ece5459ca733980c5da",
+    "local_wrapper_sha256": "c3ba9a239d17c00e54889ec3243aa3602c6413d928e2ed9700a0a92ae54d8d78"
+  }
+}

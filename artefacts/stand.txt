@@ -1,0 +1,21 @@
+commit=1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd
+compose_project=rbpo-jwt-1d7b78ce-46817
+endpoint=http://127.0.0.1:55005
+image_id=sha256:9282c8134c3cd13c048e7165d3ce0fc6accb2b26ae160b823a6acd3a8ad2cf3b
+image_user=65532:65532
+effective_user=65532
+paths_absent=/.env /app/.env /usr/local/bin/.env
+database_role=helpdesk (superuser=false, createdb=false, createrole=false)
+NAME                            IMAGE                                                                                        COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+rbpo-jwt-1d7b78ce-46817-api-1   helpdesk:1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd-native                                     "/usr/local/bin/serv…"   api       5 seconds ago    Up 3 seconds (healthy)    127.0.0.1:55005->8080/tcp
+rbpo-jwt-1d7b78ce-46817-db-1    postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71   "docker-entrypoint.s…"   db        17 seconds ago   Up 16 seconds (healthy)   5432/tcp
+
+GET /health
+{"status":"ok"}
+
+HTTP 200
+
+GET /ready
+{"status":"ready"}
+
+HTTP 200

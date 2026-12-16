@@ -1,0 +1,4 @@
+Version: 2.30.0
+Git tag: v2.30.0
+Build date: 2026-10-23T09:12:01Z
+gitleaks=8.30.1

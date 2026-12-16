@@ -1,0 +1,101 @@
+{
+  "scope": "Сохранённые локальные проверки. Хеши коммитов относятся к исходной истории проекта. Они отличаются от коммитов при переносе изменений в общую ветку.",
+  "implementation": "1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd",
+  "local_candidate": "e42995494389d9526f06047fb6663e6b14b9d747",
+  "image_id": "sha256:9282c8134c3cd13c048e7165d3ce0fc6accb2b26ae160b823a6acd3a8ad2cf3b",
+  "platform": "linux/arm64",
+  "source_check": "SHA-256 всех 26 файлов из source_files_sha256 в dast-passive.json совпали с файлами исходной сборки и текущего проекта.",
+  "demo_script_sha256": "dc16fc08d772455ae5c21de9385e0da876b1ee867769d8beefd106c0e0e5ad05",
+  "tests": {
+    "go-test.jsonl": "1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd",
+    "go-test-repeat.jsonl": "e42995494389d9526f06047fb6663e6b14b9d747",
+    "database": "PostgreSQL 18.7"
+  },
+  "zap": {
+    "run": "2026-12-06T15:41:03.163138+00:00",
+    "mode": "safe",
+    "observer": "Для локального прогона увеличили только время ожидания запуска ZAP. Изменение указано в local_observer_startup_override отчёта.",
+    "routes": "Сверка API.md и обработчиков с трафиком сохранённого прогона. Полнота проверки всех сочетаний прав из охвата маршрутов не следует."
+  },
+  "gitleaks": {
+    "scope": "Локальная история до e42995494389d9526f06047fb6663e6b14b9d747. Имена файлов и номера строк в отчёте относятся к этой истории.",
+    "review": "Сверили отмеченные строки с SHA-256 исходных файлов соответствующих версий.",
+    "checks": [
+      {
+        "report": "evidence/jwt/dast-passive.json",
+        "line": 28,
+        "source_commit": "1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd",
+        "file": "internal/api/auth.go",
+        "sha256_matches": true
+      },
+      {
+        "report": "evidence/jwt/dast-passive.json",
+        "line": 39,
+        "source_commit": "1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd",
+        "file": "internal/password/password.go",
+        "sha256_matches": true
+      },
+      {
+        "report": "evidence/jwt/dast-passive.json",
+        "line": 40,
+        "source_commit": "1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd",
+        "file": "internal/password/password_test.go",
+        "sha256_matches": true
+      },
+      {
+        "report": "evidence/local/dast-passive.json",
+        "line": 28,
+        "source_commit": "70c7f7670a61671eb286cdf83de86e5eaac45763",
+        "file": "internal/api/auth.go",
+        "sha256_matches": true
+      },
+      {
+        "report": "evidence/local/dast-passive.json",
+        "line": 37,
+        "source_commit": "70c7f7670a61671eb286cdf83de86e5eaac45763",
+        "file": "internal/password/password.go",
+        "sha256_matches": true
+      },
+      {
+        "report": "evidence/local/dast-passive.json",
+        "line": 38,
+        "source_commit": "70c7f7670a61671eb286cdf83de86e5eaac45763",
+        "file": "internal/password/password_test.go",
+        "sha256_matches": true
+      }
+    ]
+  },
+  "public_copies": {
+    "note": "Из двух копий удалены только поля с контактами сопровождающих пакетов. Состав компонентов и результаты сканирования сохранены.",
+    "files": {
+      "image-scan.json": {
+        "original_sha256": "bb1b8dbda4388aa0f706160e10d144b1354026f15770768077d31f2cc66cb4a1",
+        "removed_contact_field": "Results[].Packages[].Maintainer",
+        "entries": 16
+      },
+      "sbom.cdx.json": {
+        "original_sha256": "8aac5ed2f0c31786c108f961ecdc1f3131790de248163695445cc23cfc576a51",
+        "removed_contact_field": "components[].supplier.name",
+        "entries": 16
+      }
+    }
+  },
+  "reports": {
+    "dast-passive.json": "62478fff56b0e6918ab5fddd0842d4202ae21a324d053b4dfe043d853c59987b",
+    "gitleaks-reports.json": "f32ff7230ac8e20425acbe8697dab0a3d61ceae36023b4f3d0be52e2421cfad0",
+    "gitleaks.json": "9636bdec30e4002e8c3d23f4a2ff8cc657b33399e70ce0786a5b3195a23cb1bc",
+    "go-packages.txt": "3536f5d27229c369bcbd5a5c60cbe55f459271202ee19e5288b396c98cf296e2",
+    "go-test-repeat.jsonl": "3a4129e465495ccd06a0ed87e2bfddbd279970acfc0389b6d3f299ecf2299fef",
+    "go-test.jsonl": "57e76749b11fc046364a78119e0f87e5636958f3c31233ff46582e041a4ddea8",
+    "image-scan.json": "de33b22ed68531f880f0ff91a08aaffe25d0eba7674f33fc4c501a1c8f0b1f0a",
+    "local-run.json": "b9baff81aed4c4a5f5b12fb86088a2de4258d7f5b218089e6d5103daf101e042",
+    "routes.json": "f8cf1b071e411a416cfbac0f52a9ee555907a03210e9783f959cb74b572840cd",
+    "run.txt": "a0e070c34c7a5a4a8e7c06f798372442b57018257d5a12cb7c4000b110631f0a",
+    "sast.json": "35edb2e5eb44aa6c818170ac76fe829978be12a7d019e86909f08e40a5fb0f23",
+    "sbom.cdx.json": "9c2ce0c867d87ec67ed5c451e043a26dab810fe8a903885179b727238177e099",
+    "sca.json": "8cc93e419dfebe499d3ecaba98fa166929b9bdc9b40543b123d684dadd56be42",
+    "scanner-versions.txt": "f46e68d516c588c75774373470afc688db97c556d33443905455381e954d77f9",
+    "stand.txt": "54e5afde622a64697c8b196ab77eae23c95de3cffa28922349cab4ee424aea48",
+    "trivy-db.txt": "026cd0dc9a7ef00391532b464aa416a12c9d028750543128ae8522569e3850e0"
+  }
+}

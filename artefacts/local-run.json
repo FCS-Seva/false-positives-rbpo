@@ -1,0 +1,82 @@
+{
+  "started_utc": "2026-12-11T15:52:04+00:00",
+  "run_type": "local offline verification, ephemeral Compose project",
+  "candidate": "e42995494389d9526f06047fb6663e6b14b9d747",
+  "implementation": "1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd",
+  "image_id": "sha256:9282c8134c3cd13c048e7165d3ce0fc6accb2b26ae160b823a6acd3a8ad2cf3b",
+  "matching_source_digests": 26,
+  "go_version": "go version go1.26.11 darwin/arm64",
+  "compose": "Docker Compose version v2.40.3-desktop.1",
+  "modules": "all modules verified",
+  "go_vet": "pass",
+  "go_build": "pass",
+  "postgres": "18.7",
+  "tests": [
+    "TestSaltAndVerification",
+    "TestMalformedHashesFailClosed",
+    "TestHTTPTickets",
+    "TestHTTPAuthentication",
+    "TestHTTPRejectsInputWithoutWrites",
+    "TestSeedRevokesSessionsPreservesTickets",
+    "TestHTTPDatabaseFailureDoesNotGrantAccess",
+    "TestAccessTokenClaims",
+    "TestAccessTokenRejectsExpiredClaims",
+    "TestTicketLifecycle",
+    "TestConcurrentClaims",
+    "TestTicketTransitionRollsBackOnHistoryFailure"
+  ],
+  "readiness": {
+    "/health": {
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    },
+    "/ready": {
+      "status": 200,
+      "body": {
+        "status": "ready"
+      }
+    }
+  },
+  "demo": [
+    "requester_a  POST /login               200",
+    "requester_b  POST /login               200",
+    "requester_a  POST /tickets             201",
+    "requester_a  GET  /tickets/1           200",
+    "requester_b  GET  /tickets/1           404",
+    "requester_a  POST /logout              200",
+    "requester_a  GET  /tickets/1           401"
+  ],
+  "login_protocol": "One synthetic requester, 5 consecutive correct POST /login calls. One fresh loopback connection per call, no retries. Timed end to end. No token or credentials stored.",
+  "login_sample": [
+    {
+      "status": 200,
+      "elapsed_ms": 466.0,
+      "token_issued": true
+    },
+    {
+      "status": 200,
+      "elapsed_ms": 450.7,
+      "token_issued": true
+    },
+    {
+      "status": 200,
+      "elapsed_ms": 406.1,
+      "token_issued": true
+    },
+    {
+      "status": 200,
+      "elapsed_ms": 413.7,
+      "token_issued": true
+    },
+    {
+      "status": 200,
+      "elapsed_ms": 458.1,
+      "token_issued": true
+    }
+  ],
+  "median_ms": 450.7,
+  "cleanup": "removed temporary project and volumes",
+  "finished_utc": "2026-12-11T15:52:34+00:00"
+}

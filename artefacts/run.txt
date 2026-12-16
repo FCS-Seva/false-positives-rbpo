@@ -1,0 +1,10 @@
+commit=1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd
+tree=038b722755e39ffdd88fcca5838052a6debbec4f
+started_at_utc=2026-12-06T15:37:10Z
+image_tag=helpdesk:1d7b78ce8ab0f2509e5905532a2f2dcd21def4cd-native
+build_method=Go 1.26.11 linux/arm64 cross-compile and pinned Dockerfile runtime stage
+go_build=CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -mod=readonly -trimpath -buildvcs=false -ldflags='-s -w' -o binaries/ ./cmd/...
+go version go1.26.11 darwin/arm64
+docker_client=29.1.2 docker_engine=29.1.2
+Docker Compose version v2.40.3-desktop.1
+image_id=sha256:9282c8134c3cd13c048e7165d3ce0fc6accb2b26ae160b823a6acd3a8ad2cf3b platform=linux/arm64

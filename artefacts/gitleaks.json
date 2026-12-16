@@ -1,0 +1,56 @@
+{
+  "tool": "Gitleaks 8.30.1",
+  "head": "e42995494389d9526f06047fb6663e6b14b9d747",
+  "command": "gitleaks git --no-banner --redact=100 --exit-code 0 --log-opts=e42995494389d9526f06047fb6663e6b14b9d747 --report-format json --report-path <temporary-path> .",
+  "scope": "Git history reachable from the specified commit. Working tree excluded. Output restricted to rule, source location, commit and fingerprint.",
+  "findings": [
+    {
+      "RuleID": "generic-api-key",
+      "File": "evidence/jwt/dast-passive.json",
+      "StartLine": 28,
+      "EndLine": 28,
+      "Commit": "36c0e38c233c92c643361cba8dac507d9a94a72f",
+      "Fingerprint": "36c0e38c233c92c643361cba8dac507d9a94a72f:evidence/jwt/dast-passive.json:generic-api-key:28"
+    },
+    {
+      "RuleID": "generic-api-key",
+      "File": "evidence/jwt/dast-passive.json",
+      "StartLine": 39,
+      "EndLine": 39,
+      "Commit": "36c0e38c233c92c643361cba8dac507d9a94a72f",
+      "Fingerprint": "36c0e38c233c92c643361cba8dac507d9a94a72f:evidence/jwt/dast-passive.json:generic-api-key:39"
+    },
+    {
+      "RuleID": "generic-api-key",
+      "File": "evidence/jwt/dast-passive.json",
+      "StartLine": 40,
+      "EndLine": 40,
+      "Commit": "36c0e38c233c92c643361cba8dac507d9a94a72f",
+      "Fingerprint": "36c0e38c233c92c643361cba8dac507d9a94a72f:evidence/jwt/dast-passive.json:generic-api-key:40"
+    },
+    {
+      "RuleID": "generic-api-key",
+      "File": "evidence/local/dast-passive.json",
+      "StartLine": 28,
+      "EndLine": 28,
+      "Commit": "1d533d6332100573c151a0b5c1b88535f8a04eb1",
+      "Fingerprint": "1d533d6332100573c151a0b5c1b88535f8a04eb1:evidence/local/dast-passive.json:generic-api-key:28"
+    },
+    {
+      "RuleID": "generic-api-key",
+      "File": "evidence/local/dast-passive.json",
+      "StartLine": 37,
+      "EndLine": 37,
+      "Commit": "1d533d6332100573c151a0b5c1b88535f8a04eb1",
+      "Fingerprint": "1d533d6332100573c151a0b5c1b88535f8a04eb1:evidence/local/dast-passive.json:generic-api-key:37"
+    },
+    {
+      "RuleID": "generic-api-key",
+      "File": "evidence/local/dast-passive.json",
+      "StartLine": 38,
+      "EndLine": 38,
+      "Commit": "1d533d6332100573c151a0b5c1b88535f8a04eb1",
+      "Fingerprint": "1d533d6332100573c151a0b5c1b88535f8a04eb1:evidence/local/dast-passive.json:generic-api-key:38"
+    }
+  ]
+}
